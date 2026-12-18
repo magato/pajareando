@@ -1,0 +1,11 @@
+# Dependencias y copia de la web para la app (se regenera con `npm run build:web`)
+node_modules/
+www/
+
+# Firma de la app: nunca subir al repositorio
+*.jks
+*.keystore
+keystore.properties
+
+.DS_Store
+Thumbs.db

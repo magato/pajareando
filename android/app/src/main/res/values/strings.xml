@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aves de Chile</string>
+    <string name="title_activity_main">Aves de Chile</string>
+    <string name="package_name">cl.magato.pajareando</string>
+    <string name="custom_url_scheme">cl.magato.pajareando</string>
+</resources>
