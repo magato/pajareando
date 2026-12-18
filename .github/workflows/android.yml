@@ -47,7 +47,7 @@ jobs:
           ./gradlew assembleDebug --no-daemon
 
       - name: Subir APK de prueba
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: aves-de-chile-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
@@ -69,7 +69,7 @@ jobs:
 
       - name: Subir APK/AAB firmados
         if: env.HAS_KEYSTORE == 'true'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: aves-de-chile-release
           path: |
