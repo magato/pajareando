@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aves de Chile · Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Catálogo abierto · aves.ninjas.cl</p>
+      <h1>Aves de Chile</h1>
+      <p class="hero__lead">Explora las especies del país con sus nombres en español, inglés y latín, fotografías y ficha de cada ave.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Buscar por nombre en español, inglés o latín…" autocomplete="off">
+    <select id="group" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option></select>
+    <select id="sort" aria-label="Ordenar">
+      <option value="default">Orden de la API</option>
+      <option value="spanish">Nombre (español) A–Z</option>
+      <option value="english">Nombre (inglés) A–Z</option>
+      <option value="latin">Nombre científico A–Z</option>
+      <option value="id">N° de ficha</option>
+    </select>
+    <div class="view-toggle" role="group" aria-label="Vista">
+      <button data-view="grid" class="active" title="Cuadrícula">▦</button>
+      <button data-view="table" title="Tabla">☰</button>
+    </div>
+  </section>
+
+  <p class="status" id="status">Cargando aves…</p>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <div id="tableWrap" class="table-wrap hidden">
+      <table>
+        <thead><tr><th>N°</th><th>Foto</th><th>Español</th><th>Inglés</th><th>Latín</th><th>Grupo</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <dialog id="modal">
+    <button class="modal__close" id="closeModal" aria-label="Cerrar">✕</button>
+    <div id="modalBody"></div>
+  </dialog>
+
+  <footer>Datos e imágenes: <a href="https://aves.ninjas.cl" target="_blank" rel="noopener">aves.ninjas.cl</a> · las fotografías pertenecen a sus autores.</footer>
+
+  <script src="data/birds-fallback.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
