@@ -1,6 +1,6 @@
 # Aves de Chile
 
-Plataforma web estática que consume la API pública `https://aves.ninjas.cl/api/birds`, empaquetada también como **app Android** con [Capacitor](https://capacitorjs.com).
+Plataforma web estática que consume la API pública `https://aves.ninjas.cl/api/birds`, empaquetada también como **app Android e iOS** con [Capacitor](https://capacitorjs.com).
 
 ## Cómo abrirla
 1. Descomprime la carpeta.
@@ -42,7 +42,7 @@ El APK queda en `android/app/build/outputs/apk/debug/`.
 Después de cambiar `index.html`, `app.js` o `styles.css`, vuelve a ejecutar `npm run sync`.
 
 ### Íconos y pantalla de inicio
-Los originales están en `assets/` (`icon-only.png`, `icon-foreground.png`, `icon-background.png`, `splash.png`, `splash-dark.png`). Si los cambias, regenera con `npm run icons`.
+Los originales están en `assets/` (`icon-only.png`, `icon-foreground.png`, `icon-background.png`, `splash.png`, `splash-dark.png`). Si los cambias, regenera los de Android e iOS con `npm run icons`.
 
 ### Versión firmada (Play Store)
 1. Crea una llave una sola vez (guárdala fuera del repo):
@@ -60,10 +60,45 @@ keyAlias=aves
 keyPassword=...
 ```
 
+## App iOS
+
+Usa la misma web y el mismo `capacitor.config.json` que Android; el proyecto Xcode está en `ios/` (dependencias con Swift Package Manager, sin CocoaPods).
+
+### Compilación automática
+La Action **App iOS** corre en macOS cuando cambia la web, `ios/` o la configuración (también a mano desde *Actions* → *App iOS* → *Run workflow*, o con un tag `v*`).
+- Siempre genera `aves-de-chile-ios-simulador` (un `App.app` para el Simulador de iOS en un Mac). **No se puede instalar en un iPhone**: iOS solo instala apps firmadas por Apple.
+- Si configuras los secrets de firma, genera además `aves-de-chile-ios-ipa` (IPA firmada para TestFlight / App Store).
+
+### Compilar en un Mac
+Requisitos: macOS con Xcode 16 o superior y Node 22+.
+```bash
+npm install
+npm run sync        # copia la web a Android e iOS
+npm run open:ios    # abre ios/App/App.xcodeproj en Xcode
+```
+En Xcode: *App* → *Signing & Capabilities* → elige tu *Team* y pulsa ▶ con tu iPhone conectado.
+
+### Firma para TestFlight / App Store
+Requiere una cuenta de [Apple Developer](https://developer.apple.com/programs/) (USD 99/año).
+1. En *Certificates, Identifiers & Profiles*:
+   - Registra el App ID `cl.magato.pajareando`.
+   - Crea un certificado **Apple Distribution** y expórtalo desde Llavero como `.p12` con contraseña.
+   - Crea un perfil de aprovisionamiento **App Store Connect** para ese App ID y descárgalo (`.mobileprovision`).
+2. En GitHub → *Settings* → *Secrets and variables* → *Actions*, agrega:
+   - `IOS_P12_BASE64`: el `.p12` en base64 (`base64 -i cert.p12 | pbcopy` en Mac, o `certutil -encode` en Windows)
+   - `IOS_P12_PASSWORD`: la contraseña del `.p12`
+   - `IOS_PROVISION_PROFILE_BASE64`: el `.mobileprovision` en base64
+   - (opcional) variable `IOS_EXPORT_METHOD`: `app-store-connect` (por defecto), `release-testing` o `debugging`
+3. Ejecuta la Action y sube `AvesDeChile.ipa` a App Store Connect con la app **Transporter** (gratis en la Mac App Store) para probarla en TestFlight.
+
+> Antes de enviarla a revisión, ten en cuenta la regla 4.2 de Apple: rechaza apps que son solo un sitio web empaquetado. Conviene agregar funciones propias (favoritos, uso sin conexión, compartir fichas).
+
 ## Estructura
 - `index.html`, `app.js`, `styles.css`, `data/` — la web (GitHub Pages y app)
 - `android/` — proyecto Android Studio generado por Capacitor
+- `ios/` — proyecto Xcode generado por Capacitor
 - `capacitor.config.json` — nombre, id (`cl.magato.pajareando`) y plugins de la app
 - `assets/` — ícono y pantalla de inicio
 - `scripts/build-web.mjs` — copia la web a `www/`
 - `.github/workflows/android.yml` — compila el APK en GitHub Actions
+- `.github/workflows/ios.yml` — compila la app iOS en GitHub Actions (macOS)

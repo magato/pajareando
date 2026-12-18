@@ -2,17 +2,19 @@
   "name": "pajareando",
   "version": "1.0.0",
   "private": true,
-  "description": "Aves de Chile: catálogo web y app Android (Capacitor)",
+  "description": "Aves de Chile: catálogo web y apps Android/iOS (Capacitor)",
   "scripts": {
     "build:web": "node scripts/build-web.mjs",
-    "sync": "npm run build:web && npx cap sync android",
+    "sync": "npm run build:web && npx cap sync",
     "open": "npx cap open android",
     "apk": "npm run sync && cd android && gradlew assembleDebug",
-    "icons": "npx @capacitor/assets@4 generate --android --iconBackgroundColor \"#0b1611\" --iconBackgroundColorDark \"#0b1611\" --splashBackgroundColor \"#0b1611\" --splashBackgroundColorDark \"#0b1611\""
+    "icons": "npx @capacitor/assets@4 generate --android --ios --iconBackgroundColor \"#0b1611\" --iconBackgroundColorDark \"#0b1611\" --splashBackgroundColor \"#0b1611\" --splashBackgroundColorDark \"#0b1611\"",
+    "open:ios": "npx cap open ios"
   },
   "dependencies": {
     "@capacitor/android": "^8.7.1",
-    "@capacitor/core": "^8.7.1"
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/ios": "^8.7.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.1"

@@ -14,5 +14,9 @@
       "initialViewportFitValueHint": "cover",
       "style": "DARK"
     }
+  },
+  "ios": {
+    "backgroundColor": "#0b1611",
+    "contentInset": "never"
   }
 }
