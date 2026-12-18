@@ -95,7 +95,6 @@ function filtered() {
     english: (a, b) => a.english.localeCompare(b.english, 'en'),
     latin: (a, b) => a.latin.localeCompare(b.latin),
     id: (a, b) => a.id - b.id,
-    default: (a, b) => a.sort - b.sort,
   }[sort];
   return list.sort(cmp);
 }
